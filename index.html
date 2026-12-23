@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trade War Board</title>
+<meta name="description" content="Every economy is an island. Put a tariff between two of them and watch who really pays.">
+<meta name="theme-color" content="#f8f4e6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trade War">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<meta property="og:title" content="Trade War Board">
+<meta property="og:description" content="Put a tariff between two countries and watch who really pays.">
+<meta property="og:image" content="https://amogh-code.github.io/trade-war-board/shots/share.jpg">
+<meta property="og:url" content="https://amogh-code.github.io/trade-war-board/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23a7cee0'/><path d='M8 9l7-3 9 4 1 9-7 7-9-3-3-7z' fill='%23f1dfae' stroke='%232b2721' stroke-width='1.5'/><circle cx='16' cy='16' r='4' fill='%23a8126c'/></svg>">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/stix-two-text-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+<script src="https://amogh-code.github.io/signature.js" data-ink="dark" defer></script>
+</head>
+<body>
+<main>
+<section class="stage" id="stage" aria-label="The board">
+  <canvas id="sea" data-busy></canvas>
+  <canvas id="ink" tabindex="0" role="img" aria-label="A sea chart where every economy is an island, sized by its trade"></canvas>
+
+  <header>
+    <h1 id="say" aria-live="polite">Start a trade war.</h1>
+    <div class="ready">
+      <button class="watch" id="watch" data-touch><i data-icon="play"></i>Watch one</button>
+      <div class="wars" id="wars" aria-label="Real wars">
+        <button data-war="trump1" data-touch>2018</button><button data-war="india" data-touch>50% on India</button><button data-war="now" data-touch>Right now</button><button data-war="all" data-touch>All vs all</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="field" id="field"></div>
+
+  <footer>
+    <div class="result" id="result">
+      <ol class="dares" id="dares" aria-label="Five challenges"></ol>
+      <div class="acts" id="acts" hidden>
+        <button data-act="pays" data-touch><i data-icon="pays"></i><span>Who pays</span></button>
+        <button data-act="work" data-touch><i data-icon="work"></i><span>Whose work</span></button>
+        <button data-act="later" data-touch><i data-icon="later"></i><span>Who's richer</span></button>
+      </div>
+      <div class="show" id="show" hidden></div>
+      <div class="then" id="then" hidden>
+        <button id="hit" class="strong" data-touch><i data-icon="back"></i>They hit back</button>
+        <button id="follow" data-touch><i data-icon="dollar"></i>Follow $1</button>
+        <button id="wipe" data-touch aria-label="Clear the board"><i data-icon="clear"></i></button>
+      </div>
+    </div>
+  </footer>
+
+  <form class="pick" id="pick" hidden aria-label="Choose the tariff">
+    <span class="grab" aria-hidden="true"></span>
+    <button type="button" class="shut" id="shut" aria-label="Close"><i data-icon="clear"></i></button>
+    <p class="who"><select id="by" aria-label="Who taxes"></select> taxes <select id="on" aria-label="Who is taxed"></select></p>
+    <div class="goods" id="goods" role="radiogroup" aria-label="Which goods"></div>
+    <label class="rate"><output id="pct">25%</output><input id="rate" type="range" min="1" max="20" value="5" aria-label="Tariff rate"></label>
+    <button class="go" data-touch>Raise the wall</button>
+  </form>
+  <section class="start" id="start" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="take">
+    <div class="sheet">
+      <p class="name">Trade War Board</p>
+      <h2 id="take">Aim at them. <span>Hit yourself.</span></h2>
+      <div class="steps">
+        <figure><div id="draw"></div><figcaption>Draw a wall.</figcaption></figure>
+        <figure><div id="pays"></div><figcaption>See who pays for it.</figcaption></figure>
+        <figure><div id="work"></div><figcaption>See who gets the work.</figcaption></figure>
+      </div>
+      <div class="go-row"><button class="go" id="begin" data-touch>Start a trade war</button><button id="show-me" data-touch><i data-icon="play"></i>Watch one</button></div>
+      <p class="fact">81 economies, real trade. Every tariff dollar is followed to whoever pays it.</p>
+    </div>
+  </section>
+  <a class="down" href="#more" aria-label="More below">How do we know?</a>
+</section>
+
+<section class="more" id="more">
+  <h2>We tried it on 2018.</h2>
+  <p class="line">China's share of what America imports. The ring is this board's forecast, made from 2017 alone. The dot is what happened by 2019.</p>
+  <div id="past" class="past"></div>
+
+  <now-you-know>
+    <p>A tariff is mostly paid at home: 96 cents of every dollar America charges on Chinese goods.</p>
+    <p>The work China loses turns up where nobody aimed: Mexico, India, Vietnam.</p>
+    <p>If the other side hits back, the best war America can win with China is worth about one cent in every $100.</p>
+  </now-you-know>
+
+  <details><summary>How it works</summary><div>
+    <p><b>Who pays.</b> The OECD table says which industry, in which of 81 economies, buys how much from every other. Each tariff dollar is handed from buyer to buyer along those real links until it reaches a final bill. Nothing is lost on the way: dollars collected always equal dollars billed.</p>
+    <p><b>Whose work.</b> Buyers drift away from the taxed supplier. The moved orders are followed back to the suppliers' suppliers. Work is only moved here, never destroyed, so gains equal losses.</p>
+    <p><b>Who's richer.</b> A full model of the world economy, where prices, wages and trade all settle again (Caliendo and Parro, 2015). It is solved in your browser, three times, for three published answers to "how easily do buyers switch?". The thin line on each bar is the spread between them.</p>
+  </div></details>
+  <details><summary>How far to trust it</summary><div>
+    <ul>
+      <li>It is a map of pressures, not a prophecy. No exchange-rate panic, no investment, no unemployment, no politics.</li>
+      <li>Industries are broad. "Electronics" holds phones and hospital scanners alike.</li>
+      <li>"Who pays" assumes sellers do not cut their prices. That is what studies of 2018 found, but it need not hold every time.</li>
+      <li>Price rises are at the factory gate or the port, before shops add their share.</li>
+      <li>When nobody hits back, a big country can come out slightly ahead in this kind of model. Models that also count lost investment, such as the Budget Lab at Yale's, find America poorer from today's tariffs.</li>
+      <li>In 2018 it overstated how fast buyers would leave China: it said 3.3 points, and 2.1 happened.</li>
+      <li>Trade is from 2022, the newest full table there is. "2018" and "Right now" lay real tariffs over that year. For "Right now" the source gives countries and products separately, so the mix is an estimate, and other countries' answers are left out.</li>
+      <li>Every tariff is added on top of whatever was charged before.</li>
+      <li>Sea lanes are drawn to be readable. The data says who trades, not which way the ship goes.</li>
+    </ul>
+  </div></details>
+  <details><summary>Checked against</summary><div>
+    <ul>
+      <li>America taxes all at 40%: Canada loses 1.4% and Mexico 1.5% here, 1.2% and 1.1% in <a href="https://www.nber.org/papers/w18896">Costinot and Rodríguez-Clare (2014)</a>, who used 2008 trade.</li>
+      <li>Everyone taxes everyone at 40%: 3.2% lost on average here, 3.5% there.</li>
+      <li>Today's American tariffs: prices up 0.79% here, 0.77% at the <a href="https://budgetlab.yale.edu/research/state-us-tariffs">Budget Lab at Yale</a>, before buyers switch.</li>
+    </ul>
+  </div></details>
+  <details><summary>Sources</summary><div>
+    <ul>
+      <li>OECD (2025), OECD Inter-Country Input-Output Tables, <a href="https://oe.cd/icio">oe.cd/icio</a>. Condensed for this board.</li>
+      <li>The Budget Lab at Yale (2026), <a href="https://github.com/Budget-Lab-Yale/tariff-rate-tracker">Tariff Rate Tracker</a> and State of U.S. Tariffs, 24 November 2026.</li>
+      <li><a href="https://www.nber.org/papers/w18508">Caliendo and Parro (2015)</a>, <a href="https://www.nber.org/papers/w27064">Boehm, Levchenko and Pandalai-Nayar (2023)</a>, Simonovska and Waugh (2014): how easily buyers switch.</li>
+      <li><a href="https://www.nber.org/papers/w25638">Fajgelbaum, Goldberg, Kennedy and Khandelwal (2020)</a>: who paid in 2018.</li>
+      <li>Outlines: Natural Earth, in its Government of India edition. Fonts: Archivo and STIX Two.</li>
+    </ul>
+  </div></details>
+</section>
+</main>
+</body>
+</html>
