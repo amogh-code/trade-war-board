@@ -52,7 +52,7 @@ It is plain files. Serve the folder and open it:
     python3 pipeline/build_chart.py ne_10m_admin_0_countries_ind.shp data/world-2022.bin.gz data/chart.json
     node pipeline/build_history.mjs
 
-- `*_SML.csv`: OECD (2025), OECD Inter-Country Input-Output Tables, https://oe.cd/icio
+- `*_SML.csv`: OECD (2025), OECD Inter-Country Input-Output Tables, https://oe.cd/icio. This is an adaptation of an original work by the OECD. The opinions expressed and arguments employed in this adaptation should not be reported as representing the official views of the OECD or of its Member countries.
 - Tariffs: The Budget Lab at Yale (2026), Tariff Rate Tracker and State of U.S. Tariffs (MIT licence)
 - Outlines: Natural Earth 1:10m, Government of India edition (public domain)
 - Fonts: Archivo and STIX Two Text (SIL Open Font License, in `fonts/`)

@@ -46,7 +46,8 @@ h1{font:italic 500 clamp(30px,3.9vw,54px)/1.04 Stix,serif;letter-spacing:-.01em;
 #wipe{width:44px;padding:0;justify-content:center}
 
 .bar{display:flex;height:34px;border:1.5px solid var(--ink);background:var(--paper);overflow:hidden}
-.bar b{display:flex;align-items:center;padding-left:8px;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:700;color:#fff;background:var(--wall);flex:0 0 auto;transition:width .9s var(--amogh-spring,ease)}
+.bar b{display:flex;align-items:center;padding-left:8px;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:700;color:#fff;background:var(--wall);flex:0 0 auto;transition:width .9s var(--amogh-spring,ease),color .25s .6s}
+.bar .slim{color:transparent!important;transition:width .9s var(--amogh-spring,ease),color .1s}
 .bar b+b{border-left:1.5px solid var(--paper)}
 .bar .plus{background:var(--gain)}
 .bar .other{background:#c98bb0;color:var(--ink)}

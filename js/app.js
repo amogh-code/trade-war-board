@@ -72,12 +72,15 @@ function title(w) {
 
 function buttons(now) { act = now; $('acts').hidden = false; $('show').hidden = false; for (const b of $('acts').children) b.setAttribute('aria-pressed', b.dataset.act === now); $('then').hidden = false; $('hit').hidden = !!war.name && war.name !== 'india' || answered(war) || war.moves[0].by === '*'; $('follow').hidden = false; }
 
+// A name shows only once its part of the bar is wide enough to hold it.
+const roomy = (b, share) => b.classList.toggle('slim', share * b.parentNode.clientWidth < b.textContent.length * 8.4 + 14);
+
 async function playPays(w) {
   buttons('pays'); const { payers, walks } = w.pays, all = sum(payers), n = walks.length, seen = new Map(); let landed = 0;
   walls(w); html($('show'), '<div class="bar"></div><div class="dear"></div>');
   const order = [...payers].map((v, i) => [i, v / all]).sort((a, b) => b[1] - a[1]), top = order.filter(o => o[1] > .045).slice(0, 5), bar = $('show').firstChild;
-  html(bar, top.map(([i]) => `<b style="width:0" data-i="${i}">${name(i)}</b>`).join('') + '<b class="other" style="width:0" data-i="-1"></b>');
-  const size = () => { for (const b of bar.children) { const i = +b.dataset.i, v = i < 0 ? landed - sum(top.map(([k]) => seen.get(k) || 0)) : seen.get(i) || 0; b.style.width = v / n * 100 + '%'; } };
+  html(bar, top.map(([i]) => `<b class="slim" style="width:0" data-i="${i}">${name(i)}</b>`).join('') + '<b class="other slim" style="width:0" data-i="-1"></b>');
+  const size = () => { for (const b of bar.children) { const i = +b.dataset.i, v = i < 0 ? landed - sum(top.map(([k]) => seen.get(k) || 0)) : seen.get(i) || 0; b.style.width = v / n * 100 + '%'; roomy(b, v / n); } };
   let due = 0; await new Promise(done => chart.pay(walks, i => { seen.set(i, (seen.get(i) || 0) + 1); landed++; if (!due) due = setTimeout(() => { due = 0; if (act === 'pays') size(); }, 90); }, done, () => fresh(w) && act === 'pays'));
   if (!fresh(w) || act !== 'pays') return;
   showPays(w, order);
@@ -85,7 +88,7 @@ async function playPays(w) {
 function showPays(w, order) {
   const all = sum(w.pays.collected), by = taxers(w), [first, share] = order[0], bar = $('show').firstChild;
   for (const b of bar.children) { const i = +b.dataset.i; b.style.width = (i < 0 ? 1 - sum([...bar.children].filter(c => +c.dataset.i >= 0).map(c => order.find(o => o[0] === +c.dataset.i)[1])) : order.find(o => o[0] === i)[1]) * 100 + '%'; }
-  if (order.length && sum([...bar.children].slice(0, -1).map(c => parseFloat(c.style.width))) < 80) bar.lastChild.textContent = 'Others'; for (const b of bar.children) if (parseFloat(b.style.width) < 9) b.textContent = '';
+  if (order.length && sum([...bar.children].slice(0, -1).map(c => parseFloat(c.style.width))) < 80) bar.lastChild.textContent = 'Others'; for (const b of bar.children) roomy(b, parseFloat(b.style.width) / 100);
   chart.tags.clear(); order.filter(o => o[1] >= .004).slice(0, by.length > 4 ? 12 : 9).forEach(([i, s]) => chart.tag(i, s >= .0095 ? `${Math.round(s * 100)}¢` : '<1¢', WALL));
   const right = guess === null ? '' : guess === first ? 'Yes. ' : `Not ${name(guess)}. `; chart.lit.clear();
   say(share > .3 ? `${right}${name(first)} pays ${Math.round(share * 100)}¢ of every dollar.` : `${money(all)}, spread over everyone.`); guess = null;
